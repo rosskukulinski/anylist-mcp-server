@@ -1,0 +1,14 @@
+# Source files (we publish dist/)
+src/
+
+# Config files
+tsconfig.json
+.github/
+Dockerfile
+.dockerignore
+
+# Development files
+.gitignore
+.env*
+.anylist_credentials
+coverage/

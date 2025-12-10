@@ -1,0 +1,32 @@
+# Dependencies (will be installed fresh)
+node_modules/
+
+# Build output (will be built fresh)
+dist/
+
+# Git
+.git/
+.gitignore
+
+# GitHub
+.github/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Credentials
+.anylist_credentials
+
+# IDE
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Documentation
+README.md
+LICENSE
