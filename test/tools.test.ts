@@ -149,6 +149,21 @@ describe("recipes", () => {
     });
   });
 
+  test("update_recipe replaces the ingredients", async () => {
+    await callOk("update_recipe", {
+      recipe: "Pancakes",
+      ingredients: [{ name: "oats", quantity: "1 cup" }, { name: "eggs" }],
+    });
+    expect(writes).toHaveLength(1);
+    expect(writes[0].recipe).toMatchObject({
+      identifier: "recipe-1",
+      ingredients: [
+        { name: "oats", quantity: "1 cup", rawIngredient: "1 cup oats" },
+        { name: "eggs", rawIngredient: "eggs" },
+      ],
+    });
+  });
+
   test("delete_recipe removes the recipe", async () => {
     await callOk("delete_recipe", { recipe: "Omelette" });
     expect(writes).toHaveLength(1);
@@ -241,11 +256,22 @@ describe("meal plans", () => {
 describe("failures", () => {
   test.each([
     ["get_recipe", { recipe: "Nope" }, 'Recipe "Nope" not found'],
+    ["update_recipe", { recipe: "Nope" }, 'Recipe "Nope" not found'],
     ["delete_recipe", { recipe: "Nope" }, 'Recipe "Nope" not found'],
     ["list_recipes", { collection_name: "Nope" }, 'Collection "Nope" not found'],
     [
       "add_recipe_to_collection",
       { recipe: "Pancakes", collection: "Nope" },
+      'Collection "Nope" not found',
+    ],
+    [
+      "remove_recipe_from_collection",
+      { recipe: "Pancakes", collection: "Nope" },
+      'Collection "Nope" not found',
+    ],
+    [
+      "delete_recipe_collection",
+      { collection: "Nope" },
       'Collection "Nope" not found',
     ],
     [
