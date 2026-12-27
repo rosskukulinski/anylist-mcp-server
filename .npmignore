@@ -3,6 +3,8 @@ src/
 
 # Config files
 tsconfig.json
+vitest.config.ts
+test/
 .github/
 Dockerfile
 .dockerignore

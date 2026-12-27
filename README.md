@@ -129,6 +129,10 @@ npm install
 # Build
 npm run build
 
+# Test (no network access or AnyList account needed)
+npm test
+npm run test:coverage
+
 # Run locally
 ANYLIST_EMAIL="your-email" ANYLIST_PASSWORD="your-password" npm start
 ```
