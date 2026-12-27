@@ -3,6 +3,7 @@ src/
 
 # Config files
 tsconfig.json
+test/
 .github/
 Dockerfile
 .dockerignore

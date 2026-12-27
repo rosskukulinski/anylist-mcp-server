@@ -403,13 +403,18 @@ server.tool(
         recipe.preparationSteps = preparation_steps;
 
       if (ingredients !== undefined) {
-        // The SDK uses a specific Ingredient class, but we can update the array
-        (recipe as unknown as { ingredients: unknown[] }).ingredients = ingredients.map((i) => ({
-          name: i.name,
-          quantity: i.quantity,
-          note: i.note,
-          rawIngredient: i.quantity ? `${i.quantity} ${i.name}` : i.name,
-        }));
+        // Recipe.save() needs instances of the SDK's Ingredient class, which it
+        // doesn't export, so take them from a temporary recipe we never save.
+        const client = await getClient();
+        const { ingredients: sdkIngredients } = await client.createRecipe({
+          ingredients: ingredients.map((i) => ({
+            name: i.name,
+            quantity: i.quantity,
+            note: i.note,
+            rawIngredient: i.quantity ? `${i.quantity} ${i.name}` : i.name,
+          })),
+        });
+        recipe.ingredients = sdkIngredients;
       }
 
       await recipe.save();
@@ -938,6 +943,10 @@ server.tool(
 // ============================================================================
 
 async function main() {
+  // stdout carries the MCP message stream, but the anylist SDK logs there with
+  // console.info. Send all console output to stderr instead.
+  console.log = console.info = console.debug = console.error;
+
   const transport = new StdioServerTransport();
   await server.connect(transport);
   console.error("Anylist MCP Server running on stdio");
